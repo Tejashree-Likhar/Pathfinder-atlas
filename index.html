@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathfinder Atlas — Edinburgh &amp; Mumbai</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">§</span>
+      <div class="brand-text">
+        <h1>Pathfinder Atlas</h1>
+        <p>a street&#8209;network race between search algorithms</p>
+      </div>
+    </div>
+
+    <div class="city-toggle" role="tablist" aria-label="Choose city">
+      <button class="city-btn active" data-city="edinburgh" role="tab" aria-selected="true">
+        <span class="city-flag">EDI</span> Edinburgh
+      </button>
+      <button class="city-btn" data-city="mumbai" role="tab" aria-selected="false">
+        <span class="city-flag">BOM</span> Mumbai
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main class="layout">
+
+    <!-- ---------- SIDEBAR ---------- -->
+    <aside class="sidebar">
+
+      <section class="panel">
+        <h2 class="panel-title">01 — Pick two points</h2>
+        <p class="panel-copy">Tap the map to drop a <b>start</b> pin, tap again for the <b>finish</b>. Or let the atlas roll the dice.</p>
+        <div class="pin-status">
+          <div class="pin-row"><span class="dot dot-start"></span><span id="startLabel">start: not set</span></div>
+          <div class="pin-row"><span class="dot dot-end"></span><span id="endLabel">finish: not set</span></div>
+        </div>
+        <div class="btn-row">
+          <button id="randomBtn" class="btn btn-ghost">Randomize points</button>
+          <button id="clearBtn" class="btn btn-ghost">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">02 — Run the race</h2>
+        <p class="panel-copy">Every algorithm searches the same live road graph, from the same two points.</p>
+        <button id="runBtn" class="btn btn-primary" disabled>Run all four algorithms</button>
+        <div class="speed-row">
+          <label for="speed">reveal speed</label>
+          <input type="range" id="speed" min="1" max="100" value="55">
+        </div>
+      </section>
+
+      <section class="panel results-panel" id="resultsPanel" hidden>
+        <h2 class="panel-title">03 — Compare</h2>
+        <div class="algo-tabs" id="algoTabs"></div>
+        <table class="stats-table" id="statsTable">
+          <thead>
+            <tr><th>algorithm</th><th>nodes</th><th>distance</th><th>time</th><th></th></tr>
+          </thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+        <div class="verdict" id="verdict" hidden></div>
+      </section>
+
+      <section class="panel legend-panel">
+        <h2 class="panel-title">Legend</h2>
+        <div class="legend-row"><span class="swatch swatch-road"></span> road graph</div>
+        <div class="legend-row"><span class="swatch swatch-explored"></span> explored nodes</div>
+        <div class="legend-row"><span class="swatch swatch-path"></span> final route</div>
+        <div class="legend-row"><span class="swatch swatch-start"></span> start</div>
+        <div class="legend-row"><span class="swatch swatch-end"></span> finish</div>
+      </section>
+
+    </aside>
+
+    <!-- ---------- MAP ---------- -->
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div class="map-status" id="mapStatus">loading Edinburgh road network…</div>
+      <div class="scan-badge" id="scanBadge" hidden></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
